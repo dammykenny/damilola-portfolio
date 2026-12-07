@@ -19,22 +19,22 @@ export default function CaseStudyShell({
   repoUrl,
 }) {
   return (
-    <main className="min-h-screen bg-[#050706] text-white">
+    <main className="min-h-screen bg-white text-foreground">
       <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10 lg:py-16">
         <Link
           href="/#work"
-          className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 transition hover:text-[var(--accent)]"
+          className="text-sm font-medium text-navy hover:underline"
         >
-          ← Back to selected work
+          ← Back to all projects
         </Link>
 
-        <header className="mt-20 max-w-4xl">
-          <SectionLabel>{number} / {eyebrow}</SectionLabel>
-          <h1 className="mt-6 text-5xl font-medium tracking-[-0.05em] sm:text-7xl">{title}</h1>
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-white/65">{summary}</p>
+        <header className="mt-12 max-w-4xl">
+          <SectionLabel>{eyebrow}</SectionLabel>
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-navy sm:text-6xl">{title}</h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-body">{summary}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
               {status}
             </span>
             {liveUrl && (
@@ -42,7 +42,7 @@ export default function CaseStudyShell({
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-white/10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/65 transition hover:border-[var(--accent)]/30 hover:text-white"
+                className="rounded-md border border-line px-4 py-2 text-sm font-medium text-navy transition hover:border-navy/40"
               >
                 Open application ↗
               </a>
@@ -52,7 +52,7 @@ export default function CaseStudyShell({
                 href={repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-white/10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/65 transition hover:border-[var(--accent)]/30 hover:text-white"
+                className="rounded-md border border-line px-4 py-2 text-sm font-medium text-navy transition hover:border-navy/40"
               >
                 View source ↗
               </a>
@@ -62,16 +62,16 @@ export default function CaseStudyShell({
 
         {screenshots.length > 0 && (
           <div className="mt-20">
-            <ProjectScreenshots title="Evidence from the build" status={status} screenshots={screenshots} />
+            <ProjectScreenshots title="Screenshots" status={status} screenshots={screenshots} />
           </div>
         )}
 
         <div className="mt-20 grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
           <aside>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">Engineering stack</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-gold">Built with</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {stack.map((item) => (
-                <span key={item} className="border border-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+                <span key={item} className="rounded bg-surface px-2.5 py-1 text-sm text-body">
                   {item}
                 </span>
               ))}
@@ -79,11 +79,11 @@ export default function CaseStudyShell({
           </aside>
 
           <div className="space-y-14">
-            <CaseBlock label="01 / Problem" text={problem} />
-            <CaseBlock label="02 / System" text={system} />
-            <CaseBlock label="03 / Engineering decisions" items={decisions} />
-            {progress && <ProgressBlock label="04 / Current state" groups={progress} />}
-            <CaseBlock label={progress ? "05 / Outcome" : "04 / Outcome"} text={outcome} />
+            <CaseBlock label="The problem" text={problem} />
+            <CaseBlock label="What I built" text={system} />
+            <CaseBlock label="Key decisions" items={decisions} />
+            {progress && <ProgressBlock label="Where it stands" groups={progress} />}
+            <CaseBlock label={"Outcome"} text={outcome} />
           </div>
         </div>
       </div>
@@ -93,14 +93,14 @@ export default function CaseStudyShell({
 
 function CaseBlock({ label, text, items }) {
   return (
-    <section className="border-t border-white/[0.08] pt-7">
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{label}</p>
-      {text && <p className="mt-5 max-w-3xl text-base leading-8 text-white/65">{text}</p>}
+    <section className="border-t border-line pt-7">
+      <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-gold">{label}</h2>
+      {text && <p className="mt-4 max-w-3xl text-base leading-8 text-body">{text}</p>}
       {items && (
         <ul className="mt-5 space-y-3">
           {items.map((item) => (
-            <li key={item} className="flex gap-3 text-sm leading-7 text-white/60">
-              <span className="mt-3 h-px w-5 shrink-0 bg-[var(--accent)]/50" />
+            <li key={item} className="flex gap-3 text-[15px] leading-7 text-body">
+              <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-navy" />
               {item}
             </li>
           ))}
@@ -112,16 +112,16 @@ function CaseBlock({ label, text, items }) {
 
 function ProgressBlock({ label, groups }) {
   return (
-    <section className="border-t border-white/[0.08] pt-7">
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{label}</p>
+    <section className="border-t border-line pt-7">
+      <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-gold">{label}</h2>
       <div className="mt-6 space-y-8">
         {groups.map((group) => (
           <div key={group.state}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">{group.state}</p>
+            <p className="text-base font-semibold text-navy">{group.state}</p>
             <ul className="mt-3 space-y-2">
               {group.items.map((item) => (
-                <li key={item} className="flex gap-3 text-sm leading-7 text-white/60">
-                  <span className="mt-3 h-px w-5 shrink-0 bg-white/25" />
+                <li key={item} className="flex gap-3 text-[15px] leading-7 text-body">
+                  <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-muted" />
                   {item}
                 </li>
               ))}

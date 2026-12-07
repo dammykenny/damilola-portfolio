@@ -1,9 +1,14 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/layout/MotionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
 });
 
@@ -17,9 +22,9 @@ export const metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
   alternates: { canonical: "/" },
-  title: "Damilola Ayoola | Software Engineer · Data & Automation",
+  title: "Damilola Ayoola | Auditor & Software Engineer",
   description:
-    "Damilola Ayoola is a software engineer building reliable systems for complex data, financial workflows, automation, and analytical problems.",
+    "Damilola Ayoola is an auditor and software engineer in Lagos who builds tools that automate audit, document and financial-data work.",
   keywords: [
     "Damilola Ayoola",
     "Software Engineer",
@@ -33,7 +38,7 @@ export const metadata = {
   authors: [{ name: "Damilola Ayoola" }],
   creator: "Damilola Ayoola",
   openGraph: {
-    title: "Damilola Ayoola | Software Engineer · Data & Automation",
+    title: "Damilola Ayoola | Auditor & Software Engineer",
     description:
       "Software, data, automation, and analytical systems built around real operational problems.",
     type: "website",
@@ -43,7 +48,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Damilola Ayoola | Software Engineer · Data & Automation",
+    title: "Damilola Ayoola | Auditor & Software Engineer",
     description:
       "Software, data, automation, and analytical systems built around real operational problems.",
   },
@@ -54,7 +59,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable}`}
     >
       <body>
         <MotionProvider>{children}</MotionProvider>

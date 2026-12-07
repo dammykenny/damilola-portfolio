@@ -1,80 +1,58 @@
-import { ArrowUpRight, Mail } from "lucide-react";
-import SectionLabel from "@/components/layout/SectionLabel";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 
 const links = [
-  {
-    label: "GitHub",
-    href: "https://github.com/dammykenny",
-  },
-  {
-    label: "CV (PDF)",
-    href: "/Damilola-Ayoola-CV.pdf",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ayoolaoluwadamilola",
-  },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ayoolaoluwadamilola" },
+  { label: "GitHub", href: "https://github.com/dammykenny" },
 ];
 
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="border-t border-white/[0.06] bg-[#090c0b]"
-    >
-      <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
-        <SectionLabel>Contact</SectionLabel>
+    <section id="contact" className="bg-navy text-white">
+      <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-[#d9b97f]">
+          Contact
+        </p>
+        <h2 className="max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">
+          Let&apos;s build something meaningful.
+        </h2>
+        <p className="mt-4 max-w-xl text-lg leading-8 text-white/80">
+          I&apos;m open to roles in audit, finance and software engineering,
+          and to conversations about automating audit work.
+        </p>
 
-        <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <h2 className="max-w-4xl text-5xl font-medium tracking-[-0.05em] text-white sm:text-6xl lg:text-7xl">
-              Let&apos;s build something
-              <span className="text-white/50"> meaningful.</span>
-            </h2>
-
-            <div className="mt-8 flex flex-col gap-3">
-              <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=dammykenny97@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-base text-white/70 transition hover:text-[var(--accent)]"
-              >
-                <Mail size={18} />
-                dammykenny97@gmail.com
-              </a>
-              <a
-                href="mailto:dammykenny97@gmail.com"
-                className="text-[11px] uppercase tracking-[0.2em] text-white/50 transition hover:text-white"
-              >
-                Or open in your mail app
-              </a>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            {links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 border border-white/10 px-5 py-3 text-sm text-white/65 transition hover:border-white/25 hover:text-white"
-              >
-                {link.label}
-                <ArrowUpRight
-                  size={15}
-                  aria-hidden="true"
-                  className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-            ))}
-          </div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href="mailto:dammykenny97@gmail.com"
+            className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-medium text-navy transition hover:bg-white/90"
+          >
+            <Mail size={16} aria-hidden="true" />
+            dammykenny97@gmail.com
+          </a>
+          <a
+            href="/Damilola-Ayoola-CV.pdf"
+            download
+            className="inline-flex items-center gap-2 rounded-md border border-white/30 px-5 py-3 text-sm font-medium text-white transition hover:border-white"
+          >
+            <Download size={16} aria-hidden="true" />
+            Download CV
+          </a>
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/30 px-5 py-3 text-sm font-medium text-white transition hover:border-white"
+            >
+              {link.label}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          ))}
         </div>
 
-        <div className="mt-24 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-6 text-[11px] uppercase tracking-[0.2em] text-white/50 sm:flex-row">
-          <span>Damilola Ayoola</span>
-          <span>Software Engineer · Data &amp; Automation</span>
-          <span>© {new Date().getFullYear()}</span>
+        <div className="mt-16 flex flex-col justify-between gap-2 border-t border-white/15 pt-6 text-sm text-white/65 sm:flex-row">
+          <span>© {new Date().getFullYear()} Damilola Ayoola · Lagos, Nigeria</span>
+          <span>Photos by Pelumi Daniel</span>
         </div>
       </div>
     </section>

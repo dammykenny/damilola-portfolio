@@ -1,18 +1,18 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import Work from "@/components/sections/Work";
-import Engineering from "@/components/sections/Engineering";
 import About from "@/components/sections/About";
+import Skills from "@/components/sections/Skills";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <main id="top" className="min-h-screen overflow-hidden">
+    <main className="min-h-screen overflow-hidden">
       <Navbar />
       <Hero />
       <Work />
-      <Engineering />
       <About />
+      <Skills />
       <Contact />
     </main>
   );

@@ -10,7 +10,7 @@ export function renderOgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#07090d",
+          background: "#0f2a4a",
           color: "#f4f4f5",
           padding: "72px 80px",
           fontFamily: "sans-serif",
@@ -21,7 +21,7 @@ export function renderOgImage() {
             display: "flex",
             fontSize: 24,
             letterSpacing: 6,
-            color: "#b7ff4a",
+            color: "#d9b97f",
           }}
         >
           PORTFOLIO
@@ -47,7 +47,7 @@ export function renderOgImage() {
               color: "rgba(244,244,245,0.7)",
             }}
           >
-            Software Engineer · Data & Automation
+            Auditor & Software Engineer
           </div>
         </div>
 
@@ -56,7 +56,7 @@ export function renderOgImage() {
             style={{
               width: 64,
               height: 4,
-              background: "#b7ff4a",
+              background: "#d9b97f",
               marginRight: 20,
             }}
           />

@@ -6,7 +6,7 @@ const metamorphosisUrl = process.env.NEXT_PUBLIC_METAMORPHOSIS_URL;
 const projects = [
   {
     number: "01",
-    kicker: "Flagship · Document processing",
+    kicker: "Main project · Audit & documents",
     title: "Metamorphosis",
     tagline: "A document processing workspace.",
     summary:
@@ -30,7 +30,7 @@ const projects = [
     tagline: "From raw bank statements to validated workbooks.",
     summary:
       "Python workflows that extract, classify and validate bank-statement transactions and produce Excel workbooks for review. Used in day-to-day audit work and being integrated into Metamorphosis.",
-    status: "Working scripts · integrating into Metamorphosis",
+    status: "In daily use at work",
     stack: ["Python", "pandas", "pdfplumber", "PyMuPDF", "openpyxl"],
     pipeline: [
       "PDF statement input",
@@ -98,24 +98,25 @@ const projects = [
 ];
 
 export default function Work() {
+  const [featured, ...rest] = projects;
+
   return (
-    <section id="work" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
-      <SectionLabel>Selected work</SectionLabel>
-
-      <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <h2 className="max-w-3xl text-4xl font-medium tracking-[-0.04em] text-white sm:text-5xl">
-          Practical systems built around real problems.
+    <section id="work" className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
+      <SectionLabel>Projects</SectionLabel>
+      <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <h2 className="max-w-2xl font-serif text-4xl font-semibold text-navy">
+          Practical tools built around real problems.
         </h2>
-
-        <p className="max-w-md text-sm leading-6 text-white/60">
-          Software, data processing, and automation built around real
-          operational workflows. Each project has a case study with its
-          architecture and current state.
+        <p className="max-w-md text-[15px] leading-7 text-body">
+          Each project has a case study explaining what it does, how it is
+          built and where it stands today.
         </p>
       </div>
 
-      <div>
-        {projects.map((project) => (
+      <ProjectCard {...featured} featured />
+
+      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {rest.map((project) => (
           <ProjectCard key={project.title} {...project} />
         ))}
       </div>

@@ -2,24 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-const linkClass =
-  "group/link inline-flex items-center gap-2 border border-white/10 px-4 py-2.5 text-xs text-white/65 transition hover:border-[var(--accent)]/40 hover:text-white";
+function CardLink({ href, label, external, primary }) {
+  const className = primary
+    ? "inline-flex items-center gap-1.5 rounded-md bg-navy px-4 py-2 text-sm font-medium text-white transition hover:bg-navy-deep"
+    : "inline-flex items-center gap-1.5 rounded-md border border-line px-4 py-2 text-sm font-medium text-navy transition hover:border-navy/40";
 
-function CardLink({ href, label, external }) {
   const content = (
     <>
       {label}
-      <ArrowUpRight
-        size={14}
-        aria-hidden="true"
-        className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-      />
+      {external && <ArrowUpRight size={14} aria-hidden="true" />}
     </>
   );
 
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
         {content}
       </a>
     );
@@ -27,105 +24,99 @@ function CardLink({ href, label, external }) {
 
   if (href.startsWith("#")) {
     return (
-      <a href={href} className={linkClass}>
+      <a href={href} className={className}>
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={linkClass}>
+    <Link href={href} className={className}>
       {content}
     </Link>
   );
 }
 
-export default function ProjectCard({
-  number,
-  kicker,
-  title,
-  tagline,
-  summary,
-  status,
-  stack,
-  image,
-  imageAlt,
-  pipeline,
-  caseStudyHref,
-  links,
-}) {
+function Visual({ image, imageAlt, pipeline, caseStudyHref, title, featured }) {
+  if (image) {
+    return (
+      <Link href={caseStudyHref} aria-label={`${title} case study`} className="group block">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-surface">
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes={featured ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+            className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+          />
+        </div>
+      </Link>
+    );
+  }
+
   return (
-    <article className="grid gap-10 border-t border-white/[0.08] py-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
-      <div>
-        <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
-          <span className="text-[var(--accent)]">{number}</span>
-          <span>{kicker}</span>
-        </div>
+    <div className="flex flex-col justify-center rounded-lg border border-line bg-surface p-5">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">How it works</p>
+      <ol className="mt-3 space-y-1.5">
+        {pipeline.map((step, i) => (
+          <li key={step} className="flex items-center gap-3 text-sm text-body">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] font-semibold text-white">
+              {i + 1}
+            </span>
+            {step}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
-        <h3 className="mt-5 text-3xl font-medium tracking-[-0.04em] text-white sm:text-4xl">
-          {title}
-        </h3>
-        <p className="mt-3 text-base text-white/75">{tagline}</p>
-        <p className="mt-5 max-w-xl text-sm leading-7 text-white/60">{summary}</p>
+export default function ProjectCard(props) {
+  const { kicker, title, tagline, summary, status, stack, links, featured } = props;
 
-        <p className="mt-6 inline-block border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
-          {status}
-        </p>
+  const text = (
+    <div className="flex flex-1 flex-col">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold">{kicker}</p>
+      <h3 className={`mt-2 font-serif font-semibold text-navy ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
+        {title}
+      </h3>
+      <p className="mt-2 font-medium text-foreground">{tagline}</p>
+      <p className="mt-3 text-[15px] leading-7 text-body">{summary}</p>
 
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {stack.map((item) => (
-            <li
-              key={item}
-              className="border border-white/10 px-3 py-1.5 font-mono text-[11px] text-white/60"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
+      <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+        {status}
+      </p>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          {links.map((link) => (
-            <CardLink key={link.label} {...link} />
-          ))}
-        </div>
+      <ul className="mt-4 flex flex-wrap gap-1.5">
+        {stack.map((item) => (
+          <li key={item} className="rounded bg-surface px-2.5 py-1 text-xs text-body">
+            {item}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-auto flex flex-wrap gap-2 pt-6">
+        {links.map((link, i) => (
+          <CardLink key={link.label} {...link} primary={i === 0} />
+        ))}
       </div>
+    </div>
+  );
 
-      <div>
-        {image ? (
-          <Link
-            href={caseStudyHref}
-            aria-label={`${title} case study`}
-            className="group block"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden border border-white/10 bg-[#0b0f0e]">
-              <Image
-                src={image}
-                alt={imageAlt}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-top transition duration-500 group-hover:scale-[1.025]"
-              />
-            </div>
-          </Link>
-        ) : (
-          <div className="border border-white/10 bg-white/[0.02] p-6 sm:p-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
-              Processing pipeline
-            </p>
-            <ol className="mt-6 space-y-4">
-              {pipeline.map((step, i) => (
-                <li key={step} className="flex items-center gap-4 text-sm text-white/75">
-                  <span className="font-mono text-[11px] text-[var(--accent)]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="h-px w-6 bg-white/20" />
-                  {step}
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </div>
+  if (featured) {
+    return (
+      <article className="grid gap-8 rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
+        {text}
+        <Visual {...props} />
+      </article>
+    );
+  }
+
+  return (
+    <article className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 shadow-sm">
+      <Visual {...props} />
+      {text}
     </article>
   );
 }
