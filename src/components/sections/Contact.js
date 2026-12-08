@@ -22,11 +22,11 @@ export default function Contact() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a
-            href="mailto:dammykenny97@gmail.com"
+            href="mailto:dammykeny97@gmail.com"
             className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-medium text-navy transition hover:bg-white/90"
           >
             <Mail size={16} aria-hidden="true" />
-            dammykenny97@gmail.com
+            dammykeny97@gmail.com
           </a>
           <a
             href="/Damilola-Ayoola-CV.pdf"
