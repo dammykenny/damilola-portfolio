@@ -22,7 +22,9 @@ export default function Contact() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a
-            href="mailto:dammykeny97@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=dammykeny97@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-medium text-navy transition hover:bg-white/90"
           >
             <Mail size={16} aria-hidden="true" />
@@ -49,6 +51,13 @@ export default function Contact() {
             </a>
           ))}
         </div>
+
+        <a
+          href="mailto:dammykeny97@gmail.com"
+          className="mt-4 inline-block text-sm text-white/70 underline-offset-4 hover:text-white hover:underline"
+        >
+          Or open in your mail app
+        </a>
 
         <div className="mt-16 flex flex-col justify-between gap-2 border-t border-white/15 pt-6 text-sm text-white/65 sm:flex-row">
           <span>© {new Date().getFullYear()} Damilola Ayoola · Lagos, Nigeria</span>
