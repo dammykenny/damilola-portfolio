@@ -8,13 +8,13 @@ const projects = [
     number: "01",
     kicker: "Main project · Audit & documents",
     title: "Metamorphosis",
-    tagline: "A document processing workspace.",
+    tagline: "From bank statement to finished working paper.",
     summary:
-      "A PDF toolkit and PDF-to-Excel table extraction on a versioned FastAPI backend, being built toward an audit engine for validation and reporting.",
+      "Reads Nigerian bank statements, even scanned ones, checks every figure against the bank’s own balances and lays out the audit working paper in the firm’s own format. Free PDF tools are built in.",
     status: "Active development",
     stack: ["Next.js", "FastAPI", "Python", "pdfplumber", "pandas"],
-    image: "/projects/metamorphosis/dashboard.png",
-    imageAlt: "Metamorphosis dashboard showing document tools and system status",
+    image: "/projects/metamorphosis/front-page.png",
+    imageAlt: "Metamorphosis front page: from bank statement to finished working paper",
     caseStudyHref: "/work/metamorphosis",
     links: [
       { label: "View case study", href: "/work/metamorphosis" },
